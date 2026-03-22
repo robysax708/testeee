@@ -1,0 +1,157 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum Role {
+  CLIENTE
+  VENDEDOR
+  ADMIN
+}
+
+enum OrderStatus {
+  PENDENTE
+  PAGO
+  PREPARANDO
+  ENVIADO
+  ENTREGUE
+  CANCELADO
+}
+
+enum Category {
+  CONE
+  CONE_TRUFADO
+  BROWNIE
+  PAO_DE_MEL
+  ESPECIAL
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  name      String?
+  phone     String?
+  role      Role     @default(CLIENTE)
+  points    Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  orders    Order[]
+  cartItems CartItem[]
+  reviews   Review[]
+
+  @@map("users")
+}
+
+model Product {
+  id          String   @id @default(cuid())
+  name        String
+  description String?
+  price       Decimal  @db.Decimal(10, 2)
+  imageUrl    String?
+  stock       Int      @default(0)
+  category    Category @default(ESPECIAL)
+  active      Boolean  @default(true)
+  sold        Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  orderItems OrderItem[]
+  cartItems  CartItem[]
+
+  @@map("products")
+}
+
+model Order {
+  id         String      @id @default(cuid())
+  userId     String
+  user       User        @relation(fields: [userId], references: [id])
+  status     OrderStatus @default(PENDENTE)
+  total      Decimal     @db.Decimal(10, 2)
+  notes      String?
+  whatsapp   String?
+  pointsUsed Int         @default(0)
+  createdAt  DateTime    @default(now())
+  updatedAt  DateTime    @updatedAt
+
+  items OrderItem[]
+
+  @@map("orders")
+}
+
+model OrderItem {
+  id        String  @id @default(cuid())
+  orderId   String
+  order     Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId String
+  product   Product @relation(fields: [productId], references: [id])
+  quantity  Int
+  price     Decimal @db.Decimal(10, 2)
+
+  @@map("order_items")
+}
+
+model CartItem {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  productId String
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  quantity  Int      @default(1)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, productId])
+  @@map("cart_items")
+}
+
+enum ReviewStatus {
+  PENDENTE
+  APROVADO
+  REJEITADO
+}
+
+model Review {
+  id        String       @id @default(cuid())
+  userId    String
+  user      User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  rating    Int
+  comment   String
+  imageUrl  String?
+  status    ReviewStatus @default(PENDENTE)
+  createdAt DateTime     @default(now())
+
+  @@map("reviews")
+}
+
+enum ContatoTipo {
+  SUGESTAO_PRODUTO
+  SUGESTAO_EVENTO
+  DUVIDA
+  RECLAMACAO
+  PARCERIA
+}
+
+enum ContatoStatus {
+  NOVO
+  LIDO
+  RESPONDIDO
+}
+
+model Contato {
+  id        String        @id @default(cuid())
+  nome      String
+  email     String
+  telefone  String?
+  tipo      ContatoTipo
+  mensagem  String
+  status    ContatoStatus @default(NOVO)
+  createdAt DateTime      @default(now())
+
+  @@map("contatos")
+}
