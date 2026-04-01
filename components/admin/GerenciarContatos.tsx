@@ -123,12 +123,12 @@ export function GerenciarContatos({ contatosIniciais }: Props) {
 
                 {/* Botão responder via WhatsApp */}
                 {contato.telefone && (
-                  
+                  <a
                     href={`https://wa.me/55${contato.telefone.replace(/\D/g, "")}?text=${encodeURIComponent(`Olá ${contato.nome}! 😊\n\nRecebemos sua mensagem sobre: ${TIPO_LABELS[contato.tipo]}\n\nEstamos entrando em contato para responder sua solicitação!\n\n*DocesFestival ETEC* 🍬`)}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 bg-green-500 hover:bg-green-600 text-white font-bold text-xs px-3 py-2 rounded-xl mt-3 transition-all"
-                 <a>
+                 >
                     📱 Responder via WhatsApp
                   </a>
                 )}
