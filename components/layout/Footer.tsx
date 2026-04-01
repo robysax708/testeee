@@ -4,10 +4,9 @@ export function Footer() {
       <div className="container mx-auto px-4">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
           <div>
-            <h3 className="font-display text-2xl mb-3">🍬 DocesFestival</h3>
+            <h3 className="font-display text-2xl mb-3">🍬 Encanto Doce</h3>
             <p className="text-rosa-100 text-sm leading-relaxed">
-              Doces e salgados artesanais feitos com amor pelos alunos da ETEC.
-              Cada mordida é uma festa! 🎉
+              Doces artesanais feitos com carinho. O encanto de cada mordida! 
             </p>
           </div>
 
@@ -24,15 +23,15 @@ export function Footer() {
           <div>
             <h4 className="font-bold text-lg mb-4">📞 Contato</h4>
             <ul className="space-y-2 text-rosa-100 text-sm">
-              <li>📍 ETEC - São Paulo, SP</li>
-              <li>📱 WhatsApp: (11) 99999-9999</li>
-              <li>📧 docesfestival@etec.sp.gov.br</li>
+              <li>📍 ETEC - Hortolândia, SP</li>
+              <li>📱 WhatsApp: (19) 99332-8773</li>
+              <li>📧 sroberty60@gmail.com</li>
             </ul>
           </div>
         </div>
 
         <div className="border-t border-rosa-400/50 pt-6 text-center text-rosa-200 text-sm">
-          <p>© 2024 DocesFestival ETEC • Feito com 💖 pelos alunos</p>
+          <p>© Encanto doce 2026 • by Roberty (que ama a karoline) </p>
         </div>
       </div>
     </footer>

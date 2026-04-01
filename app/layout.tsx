@@ -16,8 +16,8 @@ const nunito = Nunito({
 });
 
 export const metadata: Metadata = {
-  title: "🍬 DocesFestival ETEC",
-  description: "Os melhores doces e salgados para sua festa!",
+  title: "🍬 Encanto Doce - ETEC",
+  description: "Os melhores doces da sua vida!",
 };
 
 export default function RootLayout({

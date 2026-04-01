@@ -40,18 +40,18 @@ export function HeroBanner() {
 
       <div className="relative container mx-auto px-4 py-20 text-white text-center">
         <div className="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm rounded-full px-4 py-2 text-sm font-bold mb-6 border border-white/30">
-          <span className="animate-bounce_sweet">🎉</span>
-          Festival de Doces ETEC 2024
+          <span className="animate-bounce_sweet">🔥</span>
+          DS Dominando tudo 2k26
         </div>
 
         <h1 className="font-display text-5xl md:text-7xl mb-4 leading-tight drop-shadow-lg">
-          DocesFestival
+          EncantoDoce
           <br />
           <span className="text-amarelo-300">ETEC</span>
         </h1>
 
         <p className="text-xl md:text-2xl text-white/90 mb-8 max-w-2xl mx-auto font-body">
-          Os melhores doces e salgados, feitos com 💖 pelos nossos alunos.
+          O encanto mais doce e agradavel da sua vida.
           <br />Encomende agora e celebre com sabor!
         </p>
 
