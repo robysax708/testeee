@@ -2,6 +2,8 @@ import prisma from "@/lib/prisma";
 import { formatCurrency } from "@/lib/utils";
 import { VendedorCharts } from "@/components/vendedor/VendedorCharts";
 
+export const dynamic = 'force-dynamic'
+
 async function getStats() {
   const [totalPedidos, vendas, top5, pedidosRecentes] = await Promise.all([
     prisma.order.count({
