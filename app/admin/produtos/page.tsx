@@ -1,6 +1,8 @@
 import { GerenciarProdutos } from "@/components/admin/GerenciarProdutos";
 import prisma from "@/lib/prisma";
 
+export const dynamic = 'force-dynamic'
+
 async function getProdutos() {
   return await prisma.product.findMany({
     orderBy: { createdAt: "desc" },

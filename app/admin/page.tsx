@@ -2,6 +2,8 @@ import { DashboardCharts } from "@/components/admin/DashboardCharts";
 import prisma from "@/lib/prisma";
 import { formatCurrency } from "@/lib/utils";
 
+export const dynamic = 'force-dynamic'
+
 async function getStats() {
   const [totalPedidos, vendas, produtosAtivos, clientes, top5, recentOrders] =
     await Promise.all([

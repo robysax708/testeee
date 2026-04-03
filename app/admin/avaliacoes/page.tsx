@@ -1,6 +1,8 @@
 import { GerenciarAvaliacoes } from "@/components/admin/GerenciarAvaliacoes";
 import prisma from "@/lib/prisma";
 
+export const dynamic = 'force-dynamic'
+
 async function getAvaliacoes() {
   return await prisma.review.findMany({
     include: { user: { select: { name: true, email: true } } },

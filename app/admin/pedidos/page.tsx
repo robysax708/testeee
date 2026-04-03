@@ -1,6 +1,8 @@
 import { GerenciarPedidos } from "@/components/admin/GerenciarPedidos";
 import prisma from "@/lib/prisma";
 
+export const dynamic = 'force-dynamic'
+
 async function getPedidos() {
   return await prisma.order.findMany({
     include: {

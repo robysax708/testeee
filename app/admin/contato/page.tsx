@@ -1,6 +1,8 @@
 import { GerenciarContatos } from "@/components/admin/GerenciarContatos";
 import prisma from "@/lib/prisma";
 
+export const dynamic = 'force-dynamic'
+
 async function getContatos() {
   return await prisma.contato.findMany({
     orderBy: { createdAt: "desc" },
