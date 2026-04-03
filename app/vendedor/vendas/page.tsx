@@ -1,6 +1,8 @@
 import { RegistrarVendas } from "@/components/vendedor/RegistrarVendas";
 import prisma from "@/lib/prisma";
 
+export const dynamic = 'force-dynamic'
+
 async function getProdutos() {
   return await prisma.product.findMany({
     where: { active: true },

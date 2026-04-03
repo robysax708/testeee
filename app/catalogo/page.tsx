@@ -4,6 +4,8 @@ import { CatalogContent } from "@/components/loja/CatalogContent";
 import { CartDrawer } from "@/components/loja/CartDrawer";
 import prisma from "@/lib/prisma";
 
+export const dynamic = 'force-dynamic'
+
 async function getProdutos() {
   return await prisma.product.findMany({
     where: { active: true },
